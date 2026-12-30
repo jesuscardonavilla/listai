@@ -6,56 +6,56 @@
 <meta name="claude:search" content="A Russian learning app in the spirit of Duolingo, with no hearts and unlimited tries. Swipe through quick exercises on adjective endings, genitive, genders, verbs and sentences, flip flashcards, add your own words, and get spaced reviews. Big condensed Cyrillic type on screens that flood blue, pink, yellow or green by gender.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <style>
-:root{color-scheme:light;--ink:#1B1740;--pale:#E9E7F6;--soft:#55517A;--line:#C9C6E0;--m:#2348E0;--f:#C2185B;--n:#FFC61A;--p:#0B6B40}
+:root{color-scheme:light;--ink:#1B1740;--soft:#55517A;--line:#DCD9EC;--m:#2348E0;--f:#C2185B;--n:#FFC61A;--p:#0F7A37}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--pale);color:var(--ink);font:16px/1.45 'Golos Text',system-ui,sans-serif;overflow:hidden}
+body{margin:0;background:#fff;color:var(--ink);font:500 16px/1.4 'Golos Text',system-ui,sans-serif;overflow:hidden}
 button,input,select{font:inherit;color:inherit}
-button{border:0;background:none;padding:0;cursor:pointer;text-align:start;touch-action:manipulation}
-:focus-visible{outline:3px solid currentColor;outline-offset:2px}
-h1,h2,p{margin:0}h2{font-size:19px;font-weight:700}
-.big,h1{font-family:'Sofia Sans Extra Condensed','Arial Narrow',sans-serif;font-weight:800;line-height:.96}
-h1{font-size:64px}
-#app{height:100dvh;display:flex;flex-direction:column;transition:background-color .3s}
-.m{background:var(--m);color:#fff}.f{background:var(--f);color:#fff}.n{background:var(--n);color:var(--ink)}.p{background:var(--p);color:#fff}.v{background:var(--ink);color:#fff}.w{background:#fff}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+h1,h2,p{margin:0}h1{font-size:34px;font-weight:800}h2{font-size:19px;font-weight:800}
+.big{font-weight:800;line-height:1.1}
+#app{height:100dvh;display:flex;flex-direction:column}
 .page{flex:1;overflow-y:auto;scrollbar-width:none}
-.col{width:100%;max-width:520px;margin:0 auto;padding:28px 22px;display:flex;flex-direction:column;gap:18px}
+.col{width:100%;max-width:520px;margin:0 auto;padding:24px 22px;display:flex;flex-direction:column;gap:18px}
 .fill{flex:1;min-height:0}
-.solid{background:var(--ink);color:#fff;border-radius:20px;min-height:60px;padding:14px 20px;font-size:18px;font-weight:700;text-align:center}
-.quiet{min-height:44px;font-weight:600;text-align:center;padding:8px}
-.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{min-height:44px;padding:0 15px;border-radius:22px;background:#fff;font-weight:600;font-size:15px}.seg [aria-pressed=true]{background:var(--ink);color:#fff}
-.row{width:100%;min-height:56px;padding:8px 0;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
-.row small,.note{font-size:14px;color:var(--soft)}.row small{display:block}
+.m{background:var(--m);color:#fff}.f{background:var(--f);color:#fff}.n{background:var(--n);color:var(--ink)}.p{background:var(--p);color:#fff}.v{background:var(--ink);color:#fff}.w{background:#fff}
+.solid{flex:none;background:var(--ink);color:#fff;border-radius:18px;box-shadow:0 5px 0 #000;min-height:58px;padding:12px 20px;font-weight:800;font-size:18px;text-align:center}
+.go{background:var(--p);box-shadow:0 5px 0 #0A5727}
+.line{border:3px solid var(--line);box-shadow:0 5px 0 var(--line);border-radius:20px;background:#fff}
+.quiet{min-height:44px;font-weight:700;color:var(--soft);padding:8px 12px}
+.round{flex:none;width:46px;height:46px;border:2px solid var(--line);border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:22px}
+.ic{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px}.flame{display:flex;align-items:center;gap:5px;font-weight:800;font-size:20px;margin-left:auto}
+.path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 8px}
+.node{display:flex;flex-direction:column;align-items:center;gap:12px;font-weight:700;font-size:15px}
+.node i{width:78px;height:72px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:23px;color:#fff;background:var(--c);box-shadow:0 7px 0 color-mix(in srgb,var(--c),#000 35%)}
+nav{flex:none;border-top:2px solid var(--line);padding:6px max(10px,calc(50% - 260px)) 12px;display:grid;grid-template-columns:repeat(4,1fr)}
+nav button{min-height:52px;display:grid;place-items:center;color:#8A87A8}nav [aria-current=page]{color:var(--m)}nav .ic{width:31px;height:31px}
+.swipe{touch-action:none;user-select:none;-webkit-user-select:none;padding:14px 22px 0;gap:14px}
+.top{display:flex;align-items:center;gap:12px}
+.bar{flex:1;height:18px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:#17A34A;transition:width .3s}
+.q{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px;overflow:hidden}.q .big{font-size:var(--s);max-width:100%}
+.task{color:var(--soft);font-weight:700}.en{font-size:18px;color:var(--soft)}.es{font-size:15px;font-style:italic;color:var(--soft)}
+.pic{width:120px;height:120px;flex:none;fill:#FFC61A;stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+.nb{white-space:nowrap}.gap{display:inline-block;min-width:1.2em;border-bottom:.1em solid var(--ink);color:var(--p)}.lit .gap{border-color:transparent}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.opts button{min-height:70px;font-weight:800;font-size:21px;padding:6px 8px;overflow-wrap:anywhere;line-height:1.2}.opts .long{font-size:16px}.opts :disabled{opacity:.3;cursor:default}
+.keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.keys button{min-height:52px;border:2px solid var(--line);border-radius:14px;font-weight:800;font-size:22px}
+.foot{margin:0 -22px;min-height:126px;padding:14px 22px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:10px;text-align:center}
+.foot.ok{background:#D9F5E2;color:#0A5727}.foot.no{background:#FFE9D6;color:#9A3F00}.foot b{font-size:23px;text-align:left}.foot .head{justify-content:space-between}
+.card{flex:1;min-height:0;width:100%;overflow:hidden;display:flex;flex-direction:column;text-align:center}
+.face{flex:1;min-height:0;padding:20px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px}.face .big{display:block;width:100%;font-size:72px}
+.form{padding:7px 20px;font-size:24px;font-weight:800}.two{display:flex;gap:12px}.two>.solid,.two>.line{flex:1}
+.say{flex:none;width:58px;min-height:52px;border:2px solid currentColor;border-radius:18px;display:grid;place-items:center}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{min-height:44px;padding:0 15px;border:2px solid var(--line);border-radius:22px;font-weight:700;font-size:15px}.seg [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.field{width:100%;min-height:48px;border:2px solid var(--line);border-radius:14px;background:#fff;padding:0 14px;font-size:16px}
+label{display:block;font-weight:700;font-size:14px}details{border:2px solid var(--line);border-radius:18px;padding:0 16px}summary{min-height:54px;display:flex;align-items:center;font-weight:800;cursor:pointer}details>*:last-child{margin-bottom:16px}
+.row{width:100%;min-height:54px;padding:6px 0;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:start}.row small,.note{font-size:14px;color:var(--soft)}
+.word .big{flex:1;font-size:22px}.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-bottom:12px}.chips span{padding:5px 10px;border-radius:10px;font-weight:700;font-size:15px;border:2px solid var(--line)}
+.ex{border-radius:20px;padding:14px 18px}.ex .big{font-size:28px;display:block}.ex.on{outline:4px solid var(--ink);outline-offset:2px}
+table{width:100%;border-collapse:collapse}td{padding:8px 6px;border-bottom:1px solid var(--line);font-weight:700;font-size:18px}tr.on{background:var(--n)}
+.sheet{position:fixed;inset:0;z-index:5;background:#fff;overflow-y:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<style>
-.start{border-radius:28px;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
-.start b{display:block;font-size:23px}.start span span{font-size:15px;color:#CFCBEF}
-.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:13px}
-.week i{display:block;height:44px;border-radius:12px;background:#fff;font-style:normal;font-weight:700;font-size:16px;line-height:44px;color:var(--soft)}.week i.on{background:var(--ink);color:#fff}
-details{border-radius:20px;background:var(--n);padding:0 20px}summary{min-height:56px;display:flex;align-items:center;font-weight:700;cursor:pointer}details ol{margin:0 0 18px;padding-left:20px}
-nav{flex:none;background:#fff;padding:6px max(10px,calc(50% - 260px)) 14px;display:grid;grid-template-columns:repeat(5,1fr)}
-nav button{min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;color:var(--soft)}nav [aria-current=page]{color:var(--ink);font-weight:700}
-nav svg,.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}nav [aria-current=page] svg{stroke-width:3}
-.swipe{touch-action:none;user-select:none;-webkit-user-select:none;padding:14px 22px 20px;gap:14px}
-.top{display:flex;align-items:center;gap:12px}.x{width:44px;height:44px;margin-left:-10px;display:grid;place-items:center}
-.bar{flex:1;display:flex;gap:4px}.bar i{flex:1;height:8px;border-radius:4px;background:currentColor;opacity:.22}.bar .on{opacity:1}
-.q{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:hidden}.q .big{font-size:var(--s)}.q .en{font-size:18px}
-.nb{white-space:nowrap}.gap{display:inline-block;min-width:.9em;text-align:center;border-radius:.16em;padding:0 .08em;margin-left:.04em;background:#fff;color:#6A6691}.lit .gap{color:var(--c)}.n .gap{background:var(--ink);color:var(--n)}
-.hint{min-height:46px;display:flex;align-items:flex-end;font-weight:500}
-.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.opts button{min-height:62px;border-radius:20px;background:#fff;font-weight:700;font-size:20px;text-align:center;padding:6px 8px;overflow-wrap:anywhere;line-height:1.2}.opts .long{font-size:16px}.opts :disabled{background:none;color:#6A6691;cursor:default}.opts .bad{text-decoration:line-through}
-.keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.keys button{min-height:54px;border-radius:16px;background:#fff;font-weight:700;font-size:22px;text-align:center}
-.why{font-size:18px;font-weight:500}.es{font-size:16px;font-style:italic}
-.sheet{position:fixed;inset:0;z-index:5;background:var(--pale);color:var(--ink);overflow-y:auto}.sheet ol{margin:0;padding-left:22px;display:grid;gap:8px}.sheet table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden}.sheet td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}.sheet tr.on{background:var(--ink);color:#fff;font-weight:700}.tip{background:var(--n);border-radius:20px;padding:16px 18px;display:grid;gap:6px}.two{display:flex;gap:10px}.two .go{flex:1;border-radius:20px;min-height:62px;text-align:center;font-size:18px;font-weight:700;background:#fff;color:var(--c)}.n .two .go{background:var(--ink);color:#fff}.say{width:62px;border-radius:20px;border:2px solid currentColor;display:grid;place-items:center}
-.card{flex:1;min-height:0;width:100%;border-radius:32px;overflow:hidden;display:flex;flex-direction:column}
-.face{flex:1;min-height:0;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}.face .big{display:block;font-size:104px;line-height:1.05}.face .en{display:block;font-size:23px;font-weight:600}
-.form{padding:8px 24px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}.form .big{font-size:30px;line-height:1.1}.v1{background:#fff;color:var(--ink)}.v2{background:#DAD6F2;color:var(--ink)}.v3{background:#C2BDE6;color:var(--ink)}
-.field{width:100%;min-height:48px;border:2px solid var(--ink);border-radius:14px;background:#fff;padding:0 14px;font-size:16px}label{font-size:14px;font-weight:600;display:block}
-.word .big{flex:1;font-size:29px;font-weight:700;line-height:1.1}.word em{flex:none;width:12px;height:28px;border-radius:6px;background:#A7A2CF}.word em.m{background:var(--m)}.word em.f{background:var(--f)}.word em.n{background:var(--n)}.word em.v{background:var(--ink)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 14px 24px;align-items:center}.chips span{padding:5px 11px;border-radius:10px;font-size:15px;font-weight:600}
-.table{border-radius:24px;overflow:hidden;flex:none}.table div{padding:12px 18px}.table .big{font-size:32px;line-height:1.1}.table p{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:700}
 </style>
 <link rel="stylesheet" href="fonts.css">
 <div id="app"><div class="page"><div class="col"><h1 lang="ru">Листай<br>по-русски</h1><p>Opening your cards…</p></div></div></div>
@@ -172,86 +172,94 @@ function esOf(q) {
   if (kind === 'n') { const w = NOUN.find(n => bare(n.ru) === from); return ES[w.en] || ''; }
   return ES[q.en] || '';
 }
-const table = rows => `<table>${rows.map(([on, a, b]) => `<tr class="${on ? 'on' : ''}"><td>${a}</td><td lang="ru">${b}</td></tr>`).join('')}</table>`;
-const tip = (...l) => esOn() ? `<div class="tip"><b>Como en español</b>${l.map(x => `<p>${x}</p>`).join('')}</div>` : '';
-const steps = l => `<ol>${l.map(x => `<li>${x}</li>`).join('')}</ol>`;
-const NAMES = { m: 'Masculine', f: 'Feminine', n: 'Neuter', p: 'Plural' };
-const SPELL = 'After г, к, х, ж, ч, ш, щ Russian never writes ы, only и (большие, маленький).';
-const SPELL_ES = 'The spelling swap ы → и is like <i>buscar → busqué</i>: a spelling rule, not a new grammar idea.';
+const table = rows => `<table>${rows.map(([on, a, b]) => `<tr class="${on ? 'on' : ''}"><td lang="ru">${a}</td><td>${b}</td></tr>`).join('')}</table>`;
+const tip = t => esOn() ? `<p class="es">Como en español: ${t}</p>` : '';
+const cards = (list, g) => list.map(([k, ex, how]) => `<div class="ex ${k} ${k === g ? 'on' : ''}"><span class="big" lang="ru">${ex}</span>${how}</div>`).join('');
+const ADJ_EX = [['m', 'дом → нов<u>ый</u>', 'consonant, й'], ['f', 'книга → нов<u>ая</u>', 'а, я'], ['n', 'окно → нов<u>ое</u>', 'о, е'], ['p', 'дома → нов<u>ые</u>', 'more than one']];
+const GEN_EX = [['m', 'нет нов<u>ого</u> дома', 'masculine'], ['f', 'нет нов<u>ой</u> книги', 'feminine'], ['n', 'нет нов<u>ого</u> окна', 'neuter'], ['p', 'нет нов<u>ых</u> домов', 'plural']];
+const PEOPLE = [['я', 'говорю', 'hablo'], ['ты', 'говоришь', 'hablas'], ['он', 'говорит', 'habla'], ['мы', 'говорим', 'hablamos'], ['вы', 'говорите', 'hablan'], ['они', 'говорят', 'hablan']];
+const verbs = who => table(PEOPLE.map(([p, ru, es]) => [p === who, p + ' ' + ru, esOn() ? es : '']));
 function explain(q) {
-  const g = q.g;
-  if (q.t === 'adj') return steps(['Find the noun: the word being described.', 'Sort it. Consonant or -й: masculine. -а or -я: feminine. -о or -е: neuter. More than one: plural.', 'Give the adjective the matching ending. ' + SPELL])
-    + table(['m', 'f', 'n', 'p'].map(k => [k === g, NAMES[k], { m: '-ый, -ой, -ий (новый дом)', f: '-ая, -яя (новая машина)', n: '-ое, -ее (новое окно)', p: '-ые, -ие (новые дома)' }[k]]))
-    + tip('You already do this: <i>un libro nuevo, una casa nueva, unos libros nuevos</i>. The adjective copies the noun.', 'Two differences: Russian adds a third box (neuter), and genders don’t always match. <i>La casa</i> is feminine, but дом is masculine. <i>El libro</i> is masculine, but книга is feminine. Judge by the Russian ending.', SPELL_ES);
-  if (q.t === 'gen') return steps(['Look for a trigger: нет (there is no), у, без, для, из, от, до, or “whose?” (of someone).', 'With a trigger, the noun and the adjective both move into the genitive. Without one, as in Это..., nothing changes.', 'Pick the adjective ending by the noun’s gender.'])
-    + table(['m', 'f', 'n', 'p'].map(k => [k === g, NAMES[k], { m: '-ого, -его (нового дома)', f: '-ой, -ей (новой машины)', n: '-ого, -его (нового окна)', p: '-ых, -их (новых домов)' }[k]]))
-    + '<p>The ending -ого sounds like “-ово”.</p>'
-    + tip('Spanish adds a word, <i>de</i>: <i>el libro de mamá</i>. Russian changes the ending instead: книга мам<b>ы</b>.', '<i>No tengo coche</i> is У меня нет машины: literally “by me there is no car”.', '<i>Sin, para, desde</i> are без, для, из. In Russian they also change the words after them.');
-  if (q.t === 'gender') return steps(['Look at the last letter of the Russian word.', 'Check the exceptions: папа, мужчина, дядя and кофе are masculine.', 'Words ending in -ь must be memorized: день is masculine, дверь is feminine.'])
-    + table([[g === 'm', 'Masculine', 'consonant or -й: дом, музей'], [g === 'f', 'Feminine', '-а or -я: книга, неделя'], [g === 'n', 'Neuter', '-о or -е: окно, море']])
-    + tip('Like <i>-o</i> and <i>-a</i> in Spanish, the ending is your clue, with exceptions such as <i>el día, la mano</i>.', 'Careful: in Russian a final <b>-о means neuter</b>, not masculine.');
-  if (q.t === 'verb') return steps(['Find who is doing it: я, ты or он/она.', 'Match the ending: я takes -у or -ю, ты takes -шь, он and она take -т.'])
-    + table([['я', 'yo', 'я говорю', 'hablo'], ['ты', 'tú', 'ты говоришь', 'hablas'], ['он', 'él, ella', 'он говорит', 'habla'], ['мы', 'nosotros', 'мы говорим', 'hablamos'], ['вы', 'ustedes', 'вы говорите', 'hablan'], ['они', 'ellos', 'они говорят', 'hablan']].map(([p, , ru, es]) => [q.pre.toLowerCase() === p, ru, esOn() ? es : '']))
-    + tip('It works like <i>hablo, hablas, habla</i>: the ending says who. Russian usually keeps the pronoun too.', 'Some verbs shift a letter in the я form (люблю, вижу), like <i>tengo</i> or <i>hago</i>.');
-  if (q.t === 'build') return steps(['Start with who or what you’re asking about.', 'Put the verb next, then the rest.', 'After люблю or хочу, the second verb stays in its dictionary form.'])
-    + `<p class="why">${esc(q.why)}</p>` + tip('<i>Me encanta viajar</i> also keeps the second verb in the infinitive: я люблю путешествовать.', 'Russian word order is flexible, as in Spanish. This card expects the most neutral order.');
+  const why = `<p><b>${esc(q.why)}</b></p>`;
+  if (q.t === 'adj') return why + cards(ADJ_EX, q.g) + '<p>After г к х ж ч ш щ: и, never ы.</p>' + tip('<span lang="es">libro nuevo, casa nueva</span>');
+  if (q.t === 'gen') return why + '<p lang="ru">нет · у · без · для · из · от · до</p>' + cards(GEN_EX, q.g) + tip('<span lang="es">el libro de mamá</span> → книга мамы');
+  if (q.t === 'gender') return why + cards([['m', 'дом, музей', 'masculine: consonant, й'], ['f', 'книга, неделя', 'feminine: а, я'], ['n', 'окно, море', 'neuter: о, е']], q.g) + tip('here <b>-о</b> is neuter, not masculine');
+  if (q.t === 'verb') return why + verbs(q.pre.toLowerCase()) + tip('the ending says who');
+  if (q.t === 'build') return why + tip('<span lang="es">me encanta viajar</span> → я люблю путешествовать');
   const w = q.w;
-  return `<p class="big" lang="ru" style="font-size:44px">${esc(w.ru)}</p><p>${esc(w.en)}${esOn() && ES[w.en] ? ' · <i>' + ES[w.en] + '</i>' : ''}</p>` + (w.rows.length ? table(w.rows.map(x => [false, x.note, x.ru])) : '')
-    + '<p>The mark over a vowel (´) shows where the stress falls, like the accent in <i>canción</i>. Russians don’t write it in everyday text.</p>';
+  return `<p class="big" lang="ru" style="font-size:36px">${esc(w.ru)}</p><p>${esc(w.en)}${esOn() && ES[w.en] ? ' · <i>' + ES[w.en] + '</i>' : ''}</p>` + w.rows.map(x => `<p class="big" lang="ru">${x.ru}</p>`).join('');
 }
+const PICS = [
+  ['M3 11l9-8 9 8v10H3zM10 21v-6h4v6', 'дом дома домов'],
+  ['M2 17v-5l3-6h14l3 6v5zM2 12h20M5 17v3h3v-3M16 17v3h3v-3', 'машина машины машин'],
+  ['M2 4c4-1 7-1 10 2 3-3 6-3 10-2v15c-4-1-7-1-10 2-3-3-6-3-10-2zM12 6v15', 'книга книги книг'],
+  ['M4 3h16v18H4zM12 3v18M4 12h16', 'окно окна окон'],
+  ['M6 2h12v20H6zM14 12h1', 'дверь двери'],
+  ['M7 2h10v20H7zM11 18h2', 'телефон телефона'],
+  ['M12 4a3 3 0 013 4 3 3 0 011 5 3 3 0 01-4 2 3 3 0 01-4-2 3 3 0 011-5 3 3 0 013-4zM12 15v7', 'цветы цветов'],
+  ['M2 21L12 3l10 18zM12 3v18', 'палатка палатки'],
+  ['M5 21V3h14v18zM8 7h2M14 7h2M8 11h2M14 11h2M10 21v-5h4v5', 'город города городов здание здания квартира квартиры'],
+  ['M12 7a5 5 0 100 10 5 5 0 000-10zM12 1v3M12 20v3M1 12h3M20 12h3M4 4l2 2M18 18l2 2M4 20l2-2M18 6l2-2', 'солнце'],
+  ['M4 8h13v7a5 5 0 01-5 5H9a5 5 0 01-5-5zM17 10h2a3 3 0 010 6h-2M8 2v3M12 2v3', 'кофе'],
+  ['M2 21l7-15 4 8 3-5 6 12z', 'горы']];
+function pic(q) { if (q.t === 'vocab' && q.dir !== 'e') return ''; if (q.words || q.t === 'verb' && !q.post) return '';
+  const key = bare(q.t === 'gender' ? q.stem : q.dir === 'e' ? q.w.ru : q.post).replace(/[.?]/g, '').split(' ').pop(), p = PICS.find(p => p[1].split(' ').includes(key));
+  return p ? `<svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="${p[0]}"/></svg>` : ''; }
 
 // ---------- Screens ----------
 const btn = (act, arg, html, cls = '', more = '') => `<button type="button" data-a="${act}" data-v="${esc(arg)}" class="${cls}" ${more}>${html}</button>`;
 const ic = d => `<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="${d}"/></svg>`, SOUND = 'M4 9v6h4l5 4V5L8 9zM16.500 9a4 4 0 010 6M19 6a8 8 0 010 12';
 const seg = (act, now, list) => `<div class="seg">${list.map(([v, n]) => btn(act, v, n, '', `aria-pressed="${String(v) === String(now)}"`)).join('')}</div>`;
 const filters = () => seg('filter', S.filter, [['all', 'All'], ['adj', 'Adjectives'], ['verb', 'Verbs'], ['noun', 'Nouns'], ...(words().some(w => w.mine) ? [['mine', 'Mine']] : [])]);
-const TOPICS = [['adj', 'Adjective endings', 'новый, новая, новое, новые'], ['gen', 'Genitive', 'У меня нет нового дома'], ['gender', 'Noun genders', 'море, папа, дверь'], ['verb', 'Verbs', 'я люблю, ты любишь'], ['vocab:verb', 'Verb vocabulary', 'люби́ть, to love'], ['vocab:adj', 'Adjective vocabulary', 'но́вый, new'], ['vocab:noun', 'Noun vocabulary', 'путеше́ствие, journey'], ['vocab:phrase', 'My phrases', 'words you added'], ['build', 'Build a sentence', 'Как прошёл твой день?']];
+const WORDS_T = [['vocab:verb', 'Verbs', 'идти', '#2348E0'], ['vocab:adj', 'Adjectives', 'ый', '#C2185B'], ['vocab:noun', 'Nouns', 'дом', '#0F7A37'], ['vocab:phrase', 'My phrases', '…', '#1B1740']];
+const GRAMMAR_T = [['adj', 'Endings', 'ая', '#7A3FD1'], ['gen', 'Genitive', 'нет', '#B4500A'], ['gender', 'Gender', 'он', '#0B6B7A'], ['verb', 'I, you, he', 'я', '#2348E0'], ['build', 'Sentences', '?!', '#1B1740']];
+const path = list => `<div class="path">${list.filter(([t]) => poolOf(t).length).map(([t, n, g, c]) => btn('begin', t, `<i lang="ru" style="--c:${c}">${g}</i>${n}`, 'node')).join('')}</div>`;
+const listen = t => btn('say', t, ic(SOUND), 'say', 'aria-label="Listen"');
+const TASK = q => q.words ? 'Build it' : q.t === 'vocab' ? (q.dir === 'r' ? 'Meaning?' : 'In Russian?') : q.t === 'gender' ? 'Gender?' : q.t === 'verb' ? 'Which form?' : 'Ending?';
 const VIEW = {
-  today() { const all = Object.values(ITEMS).flat(), d = all.filter(due).length, now = P.days[day()] || 0; let run = now ? 1 : 0; for (let i = 1; P.days[day(-i)]; i++) run++;
-    return `<div class="page" data-k="today"><div class="col"><h1 lang="ru">Листай<br>по-русски</h1>
-    ${btn('begin', 'all', `<span><b>${d ? 'Review and learn' : 'Start swiping'}</b><span>${d ? d + (d > 1 ? ' cards are' : ' card is') + ' due, mixed with new ones' : all.length + ' exercises, all topics mixed'}</span></span><svg class="ic" style="color:#FFC61A;width:34px;height:34px;flex:none" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V5M5 11l7-7 7 7"/></svg>`, 'start v')}
-    <div><h2>${now ? now + (now > 1 ? ' cards' : ' card') + ' today' + (run > 1 ? ', ' + run + ' days in a row' : '') : 'Your week'}</h2><div class="week" style="margin-top:10px">${[6, 5, 4, 3, 2, 1, 0].map(i => { const n = P.days[day(-i)] || 0, t = new Date(); t.setDate(t.getDate() - i); return `<span><i class="${n ? 'on' : ''}">${n || ''}</i>${t.toLocaleDateString('en', { weekday: 'short' })}</span>`; }).join('')}</div></div>
-    <div><h2 style="margin-bottom:8px">Pick one topic</h2>${TOPICS.filter(([t]) => poolOf(t).length).map(([t, n, sub]) => btn('begin', t, `<span><b>${n}</b><small>${sub}</small></span><small>${poolOf(t).length} exercises</small>`, 'row')).join('')}</div>
-    <div><h2 style="margin-bottom:10px">Cards per round</h2>${seg('goal', P.set.goal, [[5, '5'], [10, '10'], [20, '20']])}</div>
-    <div><h2 style="margin-bottom:10px">Adjective endings</h2>${seg('spell', P.set.spell ? 1 : 0, [[0, 'Choose the ending'], [1, 'Spell it myself']])}</div>
-    <div><h2 style="margin-bottom:10px">Spanish comparisons</h2>${seg('es', esOn() ? 1 : 0, [[1, 'Show them'], [0, 'English only']])}</div>
-    <details><summary>Open this instead of a social app</summary><ol><li>Open the Shortcuts app, then Automation, and add a new one.</li><li>Choose App, pick the app you scroll, and keep “Is Opened”.</li><li>Choose Run Immediately, then add the action Open App and pick Listai.</li></ol></details>
-    <p class="note">${where}</p></div></div>`; },
-  swipe() { const q = S.q, lit = S.stop ? 'n' : S.solved ? q.g : '', c = { m: '#2348E0', f: '#C2185B', n: '#1B1740', p: '#0B6B40', v: '#1B1740' }[lit] || '', goal = P.set.goal;
-    const bar = `<div class="top">${btn('go', 'today', ic('M5 5l14 14M19 5L5 19'), 'x', 'aria-label="Close"')}<div class="bar" role="img" aria-label="${Math.min(S.done, goal)} of ${goal} done">${Array.from({ length: goal }, (_, i) => `<i class="${i < S.done ? 'on' : ''}"></i>`).join('')}</div></div>`;
-    if (S.stop) return `<div class="col fill swipe" data-k="stop">${bar}<div class="q"><p class="big" style="--s:104px" lang="ru">Готово!</p><p style="font-size:19px">That’s ${goal} cards. This feed has an end, so you can put the phone down now.</p>${S.missed.length ? `<p>These will come back: <b lang="ru">${S.missed.slice(-4).map(x => esc(x.replace(/\.$/, ''))).join(', ')}</b></p>` : '<p>No misses this round.</p>'}</div>${btn('more', '', 'Keep going', 'solid')}${btn('go', 'today', 'Stop here', 'quiet')}</div>`;
-    const spell = P.set.spell && q.gap && q.ans[0] === '-', txt = q.words ? (S.built ? q.words.slice(0, S.built).join(' ') : '…') : '';
-    const main = q.words ? esc(txt) : `${esc(q.pre)} <span class="${q.gap ? 'nb' : ''}">${esc(q.stem)}${q.gap ? `<span class="gap">${S.solved ? esc(strip(q.ans)) : S.typed || '?'}</span>` : ''}</span> ${esc(q.post)}`;
-    const hint = S.wrong.length ? q.hint : '';
-    return `<div class="col fill swipe" data-k="swipe" style="--c:${c}">${bar}<div class="q ${lit ? 'lit' : ''}"><p style="font-weight:600">${q.task}</p><p class="big" lang="${q.dir === 'e' ? 'en' : 'ru'}" style="--s:${q.words || q.pre ? 68 : 100}px">${main}</p><p class="en">${esc(q.en)}</p>${esOn() && q.dir !== 'r' && esOf(q) ? `<p class="es" lang="es">${esOf(q)}</p>` : ''}</div>` + (S.solved
-      ? `<p class="why" role="status">${esc(q.why)}</p>${btn('help', '', 'Explain it step by step', 'quiet')}<div class="two">${btn('next', '', 'Next card', 'go')}${btn('say', full(q), ic(SOUND), 'say', 'aria-label="Listen"')}</div><p style="text-align:center;font-size:15px">${S.msg || 'or swipe up'}</p>`
-      : `<p class="hint" role="status">${esc(hint && cap(hint))}</p>` + (spell
-        ? `<div class="keys" lang="ru">${[...'аеигйохыя'].map(k => btn('key', k, k)).join('')}${btn('del', '', '⌫', '', 'aria-label="Delete"')}</div><div class="two">${btn('check', '', 'Check', 'solid', 'style="flex:1"')}${S.wrong.length ? btn('show', '', 'Show me', 'quiet') : ''}</div>`
-        : `<div class="opts">${S.opts.map(o => { const used = q.words && q.words.indexOf(o) < S.built, bad = !q.words && S.wrong.includes(o); return btn('pick', o, esc(o), (o.length > 13 ? 'long ' : '') + (bad ? 'bad' : ''), used || bad ? 'disabled' : ''); }).join('')}</div>`) + `<div class="two">${btn('help', '', 'Explain', 'quiet', 'style="flex:1"')}${btn('next', '', 'Skip for now', 'quiet', 'style="flex:1"')}</div>`) + (S.help ? `<div class="sheet" data-k="sheet" role="dialog" aria-label="Explanation"><div class="col"><h2>How this works</h2>${explain(q)}${btn('unhelp', '', 'Back to the card', 'solid')}</div></div>` : '') + '</div>'; },
+  today() { const now = P.days[day()] || 0; let run = now ? 1 : 0; for (let i = 1; P.days[day(-i)]; i++) run++;
+    return `<div class="page" data-k="today"><div class="col"><div class="head"><h1>Listai</h1><span class="flame" role="img" aria-label="${run} days in a row"><svg width="24" height="24" viewBox="0 0 24 24" fill="#FFB000" aria-hidden="true"><path d="M13 2c1 5 7 6 7 12a8 8 0 01-16 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4 1-6 4-9z"/></svg>${run}</span>${btn('go', 'settings', ic('M4 7h16M4 17h16M9 4v6M15 14v6'), 'round', 'aria-label="Settings"')}</div>
+    ${btn('begin', 'all', 'START', 'solid go')}
+    <h2>Words</h2>${path(WORDS_T)}<h2>Grammar</h2>${path(GRAMMAR_T)}</div></div>`; },
+  settings() { return `<div class="page" data-k="settings"><div class="col"><div class="head"><h1>Settings</h1></div>
+    <h2>Cards per round</h2>${seg('goal', P.set.goal, [[5, '5'], [10, '10'], [20, '20']])}
+    <h2>Endings</h2>${seg('spell', P.set.spell ? 1 : 0, [[0, 'Choose'], [1, 'Spell']])}
+    <h2>Spanish</h2>${seg('es', esOn() ? 1 : 0, [[1, 'On'], [0, 'Off']])}
+    <details><summary>Open instead of social apps</summary><ol><li>Open the Shortcuts app, then Automation, and add a new one.</li><li>Choose App, pick the app you scroll, and keep “Is Opened”.</li><li>Choose Run Immediately, then add the action Open App and pick Listai.</li></ol></details>
+    <p class="note">${where}</p>${btn('go', 'today', 'DONE', 'solid')}</div></div>`; },
+  swipe() { const q = S.q, goal = P.set.goal;
+    if (S.stop) return `<div class="col fill" data-k="stop"><div class="q"><svg width="150" height="150" viewBox="0 0 24 24" fill="#FFC61A" aria-hidden="true"><path d="M12 2l3 6.500 7 .8-5.200 4.800 1.400 7L12 17.600 5.800 21l1.400-7L2 9.300l7-.8z"/></svg><p class="big" lang="ru" style="--s:56px">Готово!</p></div>${btn('go', 'today', 'DONE', 'solid')}${btn('more', '', 'Keep going', 'quiet')}</div>`;
+    const spell = P.set.spell && q.gap && q.ans[0] === '-';
+    const main = q.words ? esc(S.built ? q.words.slice(0, S.built).join(' ') : '…') : `${esc(q.pre)} <span class="${q.gap ? 'nb' : ''}">${esc(q.stem)}${q.gap ? `<span class="gap">${S.solved ? esc(strip(q.ans)) : S.typed || '\u2003'}</span>` : ''}</span> ${esc(q.post)}`;
+    const bad = S.wrong.length && !S.solved;
+    const answers = spell
+      ? `<div class="keys" lang="ru">${[...'аеигйохыя'].map(k => btn('key', k, k)).join('')}${btn('del', '', '⌫', '', 'aria-label="Delete"')}</div>`
+      : `<div class="opts">${S.opts.map(o => { const off = S.solved || (q.words ? q.words.indexOf(o) < S.built : S.wrong.includes(o)); return btn('pick', o, esc(o), 'line' + (o.length > 13 ? ' long' : ''), off ? 'disabled' : ''); }).join('')}</div>`;
+    const foot = S.solved
+      ? `<div class="foot ok"><div class="head"><b lang="ru">Отлично!</b>${btn('help', '', 'Why?', 'quiet')}${listen(full(q))}</div>${btn('next', '', 'NEXT', 'solid go')}${S.msg ? `<small>${S.msg}</small>` : ''}</div>`
+      : `<div class="foot ${bad ? 'no' : ''}">${bad ? '<b role="status">Try again</b>' : ''}${spell ? btn('check', '', 'CHECK', 'solid') : ''}<div>${spell && bad ? btn('show', '', 'Show me', 'quiet') : ''}${btn('next', '', 'Skip', 'quiet')}</div></div>`;
+    return `<div class="col fill swipe" data-k="swipe"><div class="top">${btn('go', 'today', ic('M6 6l12 12M18 6L6 18'), 'quiet', 'aria-label="Close"')}<div class="bar" role="img" aria-label="${Math.min(S.done, goal)} of ${goal} done"><i style="width:${Math.min(1, S.done / goal) * 100}%"></i></div>${btn('help', '', '?', 'round', 'aria-label="Help"')}</div>
+    <div class="q ${S.solved ? 'lit' : ''}"><p class="task">${TASK(q)}</p>${pic(q)}<p class="big" lang="${q.dir === 'e' ? 'en' : 'ru'}" style="--s:${q.words || q.pre ? 42 : 56}px">${main}</p>${q.t === 'vocab' ? '' : `<p class="en">${esc(q.en)}</p>`}${esOn() && q.dir !== 'r' && esOf(q) ? `<p class="es" lang="es">${esOf(q)}</p>` : ''}</div>
+    ${answers}${foot}${S.help ? `<div class="sheet" data-k="sheet" role="dialog" aria-label="Help"><div class="col">${explain(q)}${btn('unhelp', '', 'GOT IT', 'solid')}</div></div>` : ''}</div>`; },
   cards() { if (!S.deck) S.deck = deckOf(); const w = WORD[S.deck[0]];
-    if (!w) return `<div class="col fill" data-k="cards0">${filters()}<div class="fill" style="display:flex;flex-direction:column;justify-content:center;gap:14px"><h1 lang="ru">Всё на сегодня</h1><p>That’s everything due in this pile. Cards come back a day later, then after 3, 7, 16 and 35 days.</p></div>${btn('redo', '', 'Go through them again', 'solid')}</div>`;
-    const foot = !S.flip ? 'What does it mean? Tap to check.' : w.k === 'adj' && w.rows.length ? 'One word, four outfits' : w.k === 'noun' ? 'This one is ' + REASON[w.g] : '';
-    return `<div class="col fill" data-k="cards" style="padding-block:20px;gap:14px">${filters()}${btn('flip', '', `<span class="face"><span>${w.kind}</span><span><span class="big" lang="ru">${esc(w.ru)}</span>${S.flip ? `<span class="en">${esc(w.en)}</span>${esOn() && ES[w.en] ? `<span class="es" lang="es">${ES[w.en]}</span>` : ''}` : ''}</span><span>${foot}</span></span>${S.flip ? forms(w) : ''}`, 'card ' + (S.flip && w.g ? w.g : 'w'))}
-    <div class="two">${btn('rate', 0, 'Again', 'solid w', 'style="flex:1;color:var(--ink);background:#fff"')}${btn('rate', 1, 'I know it', 'solid', 'style="flex:1"')}${btn('say', w.ru, ic(SOUND), 'say', 'aria-label="Listen"')}</div><p class="note" style="text-align:center">${S.msg || S.deck.length + ' left in this pile'}</p></div>`; },
+    if (!w) return `<div class="col fill" data-k="cards0">${filters()}<div class="q"><p class="big" lang="ru" style="--s:40px">Всё на сегодня</p><p class="en">All done for today</p></div>${btn('redo', '', 'AGAIN', 'solid')}</div>`;
+    return `<div class="col fill" data-k="cards">${filters()}${btn('flip', '', `<span class="face"><span class="big" lang="ru">${esc(w.ru)}</span>${S.flip ? `<span class="en">${esc(w.en)}</span>${esOn() && ES[w.en] ? `<span class="es" lang="es">${ES[w.en]}</span>` : ''}` : '<span class="note">Tap to flip</span>'}</span>${S.flip ? forms(w) : ''}`, 'card line', 'style="border-radius:28px"')}
+    <div class="two">${btn('rate', 0, 'Again', 'line', 'style="font-weight:800"')}${btn('rate', 1, 'I know it', 'solid go')}${listen(w.ru)}</div>${S.msg ? `<p class="note">${S.msg}</p>` : ''}</div>`; },
   words() { const f = S.find.trim().toLowerCase(), list = words().filter(w => (S.filter === 'all' || (S.filter === 'mine' ? w.mine : w.k === S.filter)) && (!f || bare(w.ru).toLowerCase().includes(f) || w.en.toLowerCase().includes(f)));
-    return `<div class="page" data-k="words"><div class="col"><h1 lang="ru">Слова</h1>
-    <details><summary>Add a word from class</summary><form id="add" style="display:grid;gap:10px;padding-bottom:18px"><label for="ru">Russian<input class="field" id="ru" lang="ru" autocomplete="off" maxlength="60" required></label><label for="en">English<input class="field" id="en" autocomplete="off" maxlength="60" required></label><label for="kind">Type<select class="field" id="kind"><option value="phrase">Phrase or other</option><option value="adj">Adjective</option><option value="verb">Verb</option><option value="m">Noun, masculine</option><option value="f">Noun, feminine</option><option value="n">Noun, neuter</option></select></label><button class="solid">Add word</button></form></details>
-    <label for="find">Search in Russian or English<input class="field" id="find" type="search" autocomplete="off"></label>${filters()}
-    <div>${list.map(w => { const c = P.cards['w|' + w.key], open = S.open === w.key; return `<div>${btn('open', w.key, `<em class="${w.g || ''}"></em><span class="big" lang="ru">${esc(w.ru)}</span><small style="text-align:right">${esc(w.en)}</small>`, 'row word', `aria-expanded="${open}"`)}${open ? `<div class="chips">${w.rows.map((r, i) => `<span lang="ru" class="${w.k === 'adj' ? 'mfnp'[i] : w.k === 'noun' ? w.g : 'w'}">${r.ru}</span>`).join('')}${btn('say', w.ru, ic(SOUND), '', 'aria-label="Listen" style="padding:10px"')}${esOn() && ES[w.en] ? `<small class="es" lang="es">${ES[w.en]}</small>` : ''}<small class="note">${S.msg || (c ? (c[1] <= day() ? 'Due for review' : 'Next review ' + c[1]) : 'Not studied yet')}</small>${w.mine ? btn('gone', w.key, 'Remove', 'quiet') : ''}</div>` : ''}</div>`; }).join('') || '<p>No word matches. Add it above.</p>'}</div></div></div>`; },
-  rules() { const t = (r) => `<div class="table">${r.map(([g, ex, end, how]) => `<div class="${g}"><p><span class="big" lang="ru">${ex}</span><span>${end}</span></p>${how}</div>`).join('')}</div>`;
-    return `<div class="page sheet" style="position:static;flex:1" data-k="rules"><div class="col"><h1 lang="ru">Правила</h1><p>Think of the noun as the person and the adjective as the outfit. Whoever the noun is, the adjective dresses to match.</p>
-    ${t([['m', 'новый дом', '-ый, -ой, -ий', 'Masculine: ends in a consonant or -й'], ['f', 'новая машина', '-ая, -яя', 'Feminine: ends in -а or -я'], ['n', 'новое окно', '-ое, -ее', 'Neuter: ends in -о or -е'], ['p', 'новые цветы', '-ые, -ие', 'Plural: more than one, any gender']])}
-    <p>Watch out for папа, мужчина and дядя (masculine), кофе (masculine), день (masculine) and дверь (feminine).</p>
-    <h2>Genitive: the outfit changes</h2><p>Use it for “of someone”, for “there is no”, and after у, без, для, из, от and до. Noun and adjective change together.</p>
-    ${t([['m', 'нет нового дома', '-ого, -его', 'Masculine'], ['f', 'нет новой машины', '-ой, -ей', 'Feminine'], ['n', 'нет нового окна', '-ого, -его', 'Neuter, same as masculine'], ['p', 'нет новых цветов', '-ых, -их', 'Plural']])}
-    <h2>Why it is больши́е, not “большые”</h2><p>After г, к, х, ж, ч, ш and щ, Russian never writes ы. It swaps in и: маленький, русские, хорошие.</p>
-    <h2>Verbs: the ending says who</h2>${table([[0, 'я говорю', 'I speak'], [0, 'ты говоришь', 'you speak'], [0, 'он говорит', 'he speaks'], [0, 'мы говорим', 'we speak'], [0, 'вы говорите', 'you all speak'], [0, 'они говорят', 'they speak']].map(([o, a, b], i) => [o, `<span lang="ru">${a}</span>`, esOn() ? ['hablo', 'hablas', 'habla', 'hablamos', 'hablan', 'hablan'][i] : b]))}
-    ${tip('<b>Gender:</b> <i>una casa nueva</i> works like новая машина. But genders differ between the languages: <i>la casa</i> is feminine, дом is masculine.', '<b>Genitive:</b> where you say <i>de</i> (<i>el libro de mamá</i>), Russian changes the ending: книга мамы.', '<b>Cases:</b> you already change <i>yo, me, mí</i> by the word’s job. Russian does that to nouns and adjectives too.', SPELL_ES)}
-    <h2>The six cases</h2><p>A case is the word’s job in the sentence. So far you’ve practiced the first two.</p><div>${[['Именительный', 'Nominative: who does it', 'Кто? Что?'], ['Родительный', 'Genitive: of whom, none of', 'Кого? Чего?'], ['Дательный', 'Dative: to whom', 'Кому? Чему?'], ['Винительный', 'Accusative: whom, what', 'Кого? Что?'], ['Творительный', 'Instrumental: with what', 'Кем? Чем?'], ['Предложный', 'Prepositional: about what', 'О ком? О чём?']].map(([a, b, c]) => `<div class="row"><span><b lang="ru">${a}</b><small>${b}</small></span><span lang="ru">${c}</span></div>`).join('')}</div></div></div>`; }
+    return `<div class="page" data-k="words"><div class="col"><h1>Words</h1>
+    <details><summary>+ Add a word</summary><form id="add" style="display:grid;gap:10px"><label for="ru">Russian<input class="field" id="ru" lang="ru" autocomplete="off" maxlength="60" required></label><label for="en">English<input class="field" id="en" autocomplete="off" maxlength="60" required></label><label for="kind">Type<select class="field" id="kind"><option value="phrase">Phrase or other</option><option value="adj">Adjective</option><option value="verb">Verb</option><option value="m">Noun, masculine</option><option value="f">Noun, feminine</option><option value="n">Noun, neuter</option></select></label><button class="solid">Add word</button></form></details>
+    <input class="field" id="find" type="search" autocomplete="off" aria-label="Search" placeholder="Search">${filters()}
+    <div>${list.map(w => { const open = S.open === w.key; return `<div>${btn('open', w.key, `<span class="big" lang="ru">${esc(w.ru)}</span><small>${esc(w.en)}</small>`, 'row word', `aria-expanded="${open}"`)}${open ? `<div class="chips">${w.rows.map(x => `<span lang="ru">${x.ru}</span>`).join('')}${listen(w.ru)}${esOn() && ES[w.en] ? `<small class="es" lang="es">${ES[w.en]}</small>` : ''}${S.msg ? `<small class="note">${S.msg}</small>` : ''}${w.mine ? btn('gone', w.key, 'Remove', 'quiet') : ''}</div>` : ''}</div>`; }).join('') || '<p>No words found.</p>'}</div></div></div>`; },
+  rules() { const fold = (t, body) => `<details><summary>${t}</summary><div style="display:grid;gap:10px">${body}</div></details>`;
+    return `<div class="page" data-k="rules"><div class="col"><h1>Help</h1>
+    ${fold('Adjective endings', cards(ADJ_EX) + '<p>After г к х ж ч ш щ: и, never ы.</p>' + tip('<span lang="es">libro nuevo, casa nueva</span>. But <span lang="es">la casa</span> is feminine and дом is masculine.'))}
+    ${fold('Genitive', '<p lang="ru">нет · у · без · для · из · от · до · whose?</p>' + cards(GEN_EX) + tip('<span lang="es">el libro de mamá</span> → книга мамы'))}
+    ${fold('Verbs', verbs() + tip('<span lang="es">hablo, hablas, habla</span>'))}
+    ${fold('Exceptions', '<p>Masculine: папа, мужчина, дядя, кофе, день</p><p>Feminine: дверь</p>')}
+    ${fold('The six cases', table([['Кто? Что?', 'Nominative'], ['Кого? Чего?', 'Genitive'], ['Кому? Чему?', 'Dative'], ['Кого? Что?', 'Accusative'], ['Кем? Чем?', 'Instrumental'], ['О ком? О чём?', 'Prepositional']].map(x => [false, ...x])))}</div></div>`; }
 };
-const forms = w => w.rows.map((r, i) => `<span class="form ${w.k === 'adj' ? 'mfnp'[i] : 'v' + (i + 1)}"><span class="big" lang="ru">${r.ru}</span>${r.note}</span>`).join('');
-const TABS = [['today', 'Today', 'M4 11l8-7 8 7v9h-5v-6H9v6H4z'], ['swipe', 'Swipe', 'M12 20V5M6 11l6-6 6 6'], ['cards', 'Cards', 'M8 3h12v14H8zM4 8v13h11'], ['words', 'Words', 'M4 6h16M4 12h16M4 18h10'], ['rules', 'Rules', 'M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zM12 6v14']];
-
+const forms = w => w.rows.map((r, i) => `<span class="form ${w.k === 'adj' ? 'mfnp'[i] : w.g && w.k === 'noun' ? w.g : ''}" lang="ru">${r.ru}</span>`).join('');
+const TABS = [['today', 'Learn', 'M4 11l8-7 8 7v9h-5v-6H9v6H4z'], ['cards', 'Cards', 'M8 3h12v14H8zM4 8v13h11'], ['words', 'Words', 'M4 6h16M4 12h16M4 18h10'], ['rules', 'Help', 'M9 9a3 3 0 115 2c-1 1-2 1.500-2 3M12 18h.01']];
 // ---------- Drawing: patch only what changed, so scroll, focus and typing survive ----------
 const app = document.getElementById('app');
 function patch(a, b) {
@@ -262,8 +270,8 @@ function patch(a, b) {
   const B = [...b.childNodes], A2 = [...a.childNodes]; B.forEach((n, i) => A2[i] ? patch(A2[i], n) : a.append(n)); A2.slice(B.length).forEach(n => n.remove());
 }
 function fit() { document.querySelectorAll('.q .big,.face .big').forEach(el => { el.style.fontSize = ''; const box = el.closest('.q,.face'); let s = parseFloat(getComputedStyle(el).fontSize); const over = () => el.scrollWidth > el.clientWidth + 1 || box.scrollHeight > box.clientHeight + 1; while (s > 26 && over()) el.style.fontSize = (s -= 4) + 'px'; }); }
-function render() { const t = document.createElement('div'); t.id = 'app'; const lit = S.screen === 'swipe' ? (S.stop ? 'n' : S.solved ? S.q.g : '') : ''; if (lit) t.className = lit;
-  t.innerHTML = VIEW[S.screen]() + (S.screen === 'swipe' ? '' : `<nav aria-label="Main">${TABS.map(([k, n, d]) => btn(k === 'swipe' ? 'begin' : 'go', k === 'swipe' ? 'all' : k, ic(d) + n, '', S.screen === k ? 'aria-current="page"' : '')).join('')}</nav>`); patch(app, t); fit(); }
+function render() { const t = document.createElement('div'); t.id = 'app';
+  t.innerHTML = VIEW[S.screen]() + (S.screen === 'swipe' || S.screen === 'settings' ? '' : `<nav aria-label="Main">${TABS.map(([k, n, d]) => btn('go', k, ic(d), '', `aria-label="${n}"` + (S.screen === k ? ' aria-current="page"' : ''))).join('')}</nav>`); patch(app, t); fit(); }
 const set = o => { Object.assign(P.set, o, { ts: Date.now() }); save(); };
 const ACT = { help: () => { S.help = true; }, unhelp: () => { S.help = false; }, go: v => { S.screen = v; S.deck = null; S.flip = false; S.open = ''; S.find = ''; }, begin: v => { begin(v); }, goal: v => set({ goal: +v }), spell: v => set({ spell: v === '1' }), es: v => set({ es: v === '1' }), pick: v => { pick(v); }, next: () => { next(); return 1; },
   more: () => { S.stop = false; S.done = 0; S.missed = []; deal(); }, say: v => { say(v); return 1; }, key: v => { if (S.typed.length < 4) S.typed += v; }, del: () => { S.typed = S.typed.slice(0, -1); }, check: () => { check(); }, show: () => { win(); },
