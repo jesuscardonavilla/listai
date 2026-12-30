@@ -132,13 +132,14 @@ const due = q => P.cards[q.id] && P.cards[q.id][1] <= day();
 // ---------- State ----------
 let S = { screen: 'today', filter: 'all', find: '', open: '' };
 const MIX = ['adj', 'vocab', 'gen', 'verb', 'vocab', 'gender', 'adj', 'build', 'gen'];
+const poolOf = t => t.startsWith('vocab:') ? ITEMS.vocab.filter(q => q.w.k === t.slice(6)) : ITEMS[t];
 function choose() {
   const r = S.retry.findIndex(x => x.at <= S.n); if (r >= 0) return BY[S.retry.splice(r, 1)[0].id];
-  const t = S.topic === 'all' ? MIX[S.n % MIX.length] : S.topic, pool = ITEMS[t].filter(q => !S.last.includes(q.id) && !S.retry.some(x => x.id === q.id));
+  const t = S.topic === 'all' ? MIX[S.n % MIX.length] : S.topic, pool = poolOf(t).filter(q => !S.last.includes(q.id) && !S.retry.some(x => x.id === q.id));
   const d = pool.filter(due); if (d.length) return d[Math.random() * d.length | 0];
   const fresh = pool.filter(q => !P.cards[q.id]), lesson = fresh.filter(q => q.id[0] === 'l');
   if (lesson.length) return lesson[0]; if (fresh.length) return fresh[Math.random() * Math.min(fresh.length, 40) | 0];
-  return pool.sort((a, b) => P.cards[a.id][2] - P.cards[b.id][2])[0] || ITEMS[t][0];
+  return pool.sort((a, b) => P.cards[a.id][2] - P.cards[b.id][2])[0] || poolOf(t)[0];
 }
 function deal() { const q = choose(); S.n++; S.last = [...S.last, q.id].slice(-3); Object.assign(S, { q, opts: q.w ? others(q) : q.t === 'verb' ? shuffle(q.opts) : q.opts, wrong: [], built: 0, typed: '', solved: false, msg: '', help: false }); }
 function begin(topic) { Object.assign(S, { screen: 'swipe', topic, n: 0, last: [], retry: [], done: 0, stop: false, missed: [] }); deal(); render(); }
@@ -204,13 +205,13 @@ const btn = (act, arg, html, cls = '', more = '') => `<button type="button" data
 const ic = d => `<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="${d}"/></svg>`, SOUND = 'M4 9v6h4l5 4V5L8 9zM16.500 9a4 4 0 010 6M19 6a8 8 0 010 12';
 const seg = (act, now, list) => `<div class="seg">${list.map(([v, n]) => btn(act, v, n, '', `aria-pressed="${String(v) === String(now)}"`)).join('')}</div>`;
 const filters = () => seg('filter', S.filter, [['all', 'All'], ['adj', 'Adjectives'], ['verb', 'Verbs'], ['noun', 'Nouns'], ...(words().some(w => w.mine) ? [['mine', 'Mine']] : [])]);
-const TOPICS = [['adj', 'Adjective endings', 'новый, новая, новое, новые'], ['gen', 'Genitive', 'У меня нет нового дома'], ['gender', 'Noun genders', 'море, папа, дверь'], ['verb', 'Verbs', 'я люблю, ты любишь'], ['vocab', 'Vocabulary', 'both directions'], ['build', 'Build a sentence', 'Как прошёл твой день?']];
+const TOPICS = [['adj', 'Adjective endings', 'новый, новая, новое, новые'], ['gen', 'Genitive', 'У меня нет нового дома'], ['gender', 'Noun genders', 'море, папа, дверь'], ['verb', 'Verbs', 'я люблю, ты любишь'], ['vocab:verb', 'Verb vocabulary', 'люби́ть, to love'], ['vocab:adj', 'Adjective vocabulary', 'но́вый, new'], ['vocab:noun', 'Noun vocabulary', 'путеше́ствие, journey'], ['vocab:phrase', 'My phrases', 'words you added'], ['build', 'Build a sentence', 'Как прошёл твой день?']];
 const VIEW = {
   today() { const all = Object.values(ITEMS).flat(), d = all.filter(due).length, now = P.days[day()] || 0; let run = now ? 1 : 0; for (let i = 1; P.days[day(-i)]; i++) run++;
     return `<div class="page" data-k="today"><div class="col"><h1 lang="ru">Листай<br>по-русски</h1>
     ${btn('begin', 'all', `<span><b>${d ? 'Review and learn' : 'Start swiping'}</b><span>${d ? d + (d > 1 ? ' cards are' : ' card is') + ' due, mixed with new ones' : all.length + ' exercises, all topics mixed'}</span></span><svg class="ic" style="color:#FFC61A;width:34px;height:34px;flex:none" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V5M5 11l7-7 7 7"/></svg>`, 'start v')}
     <div><h2>${now ? now + (now > 1 ? ' cards' : ' card') + ' today' + (run > 1 ? ', ' + run + ' days in a row' : '') : 'Your week'}</h2><div class="week" style="margin-top:10px">${[6, 5, 4, 3, 2, 1, 0].map(i => { const n = P.days[day(-i)] || 0, t = new Date(); t.setDate(t.getDate() - i); return `<span><i class="${n ? 'on' : ''}">${n || ''}</i>${t.toLocaleDateString('en', { weekday: 'short' })}</span>`; }).join('')}</div></div>
-    <div><h2 style="margin-bottom:8px">Pick one topic</h2>${TOPICS.map(([t, n, sub]) => btn('begin', t, `<span><b>${n}</b><small>${sub}</small></span><small>${ITEMS[t].length} exercises</small>`, 'row')).join('')}</div>
+    <div><h2 style="margin-bottom:8px">Pick one topic</h2>${TOPICS.filter(([t]) => poolOf(t).length).map(([t, n, sub]) => btn('begin', t, `<span><b>${n}</b><small>${sub}</small></span><small>${poolOf(t).length} exercises</small>`, 'row')).join('')}</div>
     <div><h2 style="margin-bottom:10px">Cards per round</h2>${seg('goal', P.set.goal, [[5, '5'], [10, '10'], [20, '20']])}</div>
     <div><h2 style="margin-bottom:10px">Adjective endings</h2>${seg('spell', P.set.spell ? 1 : 0, [[0, 'Choose the ending'], [1, 'Spell it myself']])}</div>
     <div><h2 style="margin-bottom:10px">Spanish comparisons</h2>${seg('es', esOn() ? 1 : 0, [[1, 'Show them'], [0, 'English only']])}</div>
