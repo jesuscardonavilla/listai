@@ -75,9 +75,21 @@ const THINGS = [ // nominative, genitive, gender, English, can you own it
 const HOW = [['нов', 'h', 'new'], ['больш', 'ko', 'big'], ['красив', 'h', 'beautiful'], ['стар', 'h', 'old'], ['хорош', 'sh', 'good'], ['маленьк', 'k', 'small'], ['интересн', 'h', 'interesting'], ['дорог', 'ko', 'expensive'], ['плох', 'ko', 'bad'], ['последн', 's', 'last']];
 const an = (w, g) => g === 'p' ? (w === 'last' ? 'the last' : w) : w === 'last' ? 'the last' : (/^[aeiou]/.test(w) ? 'an ' : 'a ') + w;
 const REASON = { m: 'masculine', f: 'feminine', n: 'neuter', p: 'plural' };
-const ITEMS = { adj: [], gen: [], gender: [], verb: [], build: [], vocab: [] }, BY = {};
+const ITEMS = { noungen: [], adj: [], gen: [], gender: [], verb: [], build: [], vocab: [] }, BY = {};
 const add = (id, t, q) => { q.id = id; q.t = t; if (!BY[id]) ITEMS[t].push(q); BY[id] = q; };
 POOL.forEach(p => p.forEach((q, i) => add('l|' + q.t + '|' + i, q.t, q)));
+// Class exercise: nominative -> genitive
+[['дом','дома','m','house','casa','Masculine, ends in a consonant: add -а.',['домы','дому','домом']],
+ ['мама','мамы','f','mom','mamá','Feminine: -а becomes -ы.',['мама','маму','маме']],
+ ['книга','книги','f','book','libro','Feminine, but after г you write -и, never -ы.',['книгы','книгу','книге']],
+ ['окно','окна','n','window','ventana','Neuter: -о becomes -а.',['окны','окну','окно']],
+ ['друг','друга','m','friend','amigo','Masculine, ends in a consonant: add -а.',['други','другу','другом']],
+ ['море','моря','n','sea','mar','Neuter: -е becomes -я.',['мора','морю','морей']],
+ ['машина','машины','f','car','coche','Feminine: -а becomes -ы.',['машина','машину','машине']],
+ ['музей','музея','m','museum','museo','Masculine: -й becomes -я.',['музеи','музею','музейа']],
+ ['город','города','m','city','ciudad','Masculine, ends in a consonant: add -а.',['городы','городу','городом']],
+ ['дверь','двери','f','door','puerta','Дверь is feminine, so -ь becomes -и.',['дверя','дверью','дверь']]
+].forEach(([from, ans, g, en, es, why, wrong], i) => add('l|noungen|' + i, 'noungen', { task: 'Change to the genitive', from, pre: from + ' → нет', stem: '', gap: true, post: '', opts: [ans, ...wrong], ans, g, en: 'no ' + en, es: 'sin ' + es, say: 'нет ' + ans, why, hint: 'Look at the last letter of ' + from + '. Try again.' }));
 for (const [noun, gen, g, thing, own] of THINGS) for (const [stem, ty, how] of HOW) {
   if (noun === 'друг' && how === 'expensive') continue;
   const i = GI[g], e = E[ty][i], ge = GE[ty][i], from = stem + e;
@@ -131,7 +143,7 @@ const due = q => P.cards[q.id] && P.cards[q.id][1] <= day();
 
 // ---------- State ----------
 let S = { screen: 'today', filter: 'all', find: '', open: '' };
-const MIX = ['adj', 'vocab', 'gen', 'verb', 'vocab', 'gender', 'adj', 'build', 'gen'];
+const MIX = ['adj', 'vocab', 'gen', 'noungen', 'verb', 'vocab', 'gender', 'adj', 'build', 'gen'];
 const poolOf = t => t.startsWith('vocab:') ? ITEMS.vocab.filter(q => q.w.k === t.slice(6)) : ITEMS[t];
 function choose() {
   const r = S.retry.findIndex(x => x.at <= S.n); if (r >= 0) return BY[S.retry.splice(r, 1)[0].id];
@@ -141,9 +153,9 @@ function choose() {
   if (lesson.length) return lesson[0]; if (fresh.length) return fresh[Math.random() * Math.min(fresh.length, 40) | 0];
   return pool.sort((a, b) => P.cards[a.id][2] - P.cards[b.id][2])[0] || poolOf(t)[0];
 }
-function deal() { const q = choose(); S.n++; S.last = [...S.last, q.id].slice(-3); Object.assign(S, { q, opts: q.w ? others(q) : q.t === 'verb' ? shuffle(q.opts) : q.opts, wrong: [], built: 0, typed: '', solved: false, msg: '', help: false }); }
+function deal() { const q = choose(); S.n++; S.last = [...S.last, q.id].slice(-3); Object.assign(S, { q, opts: q.w ? others(q) : q.t === 'verb' || q.t === 'noungen' ? shuffle(q.opts) : q.opts, wrong: [], built: 0, typed: '', solved: false, msg: '', help: false }); }
 function begin(topic) { Object.assign(S, { screen: 'swipe', topic, n: 0, last: [], retry: [], done: 0, stop: false, missed: [] }); deal(); render(); }
-const full = q => q.words ? q.words.join(' ') : q.w ? q.w.ru : [q.pre, q.stem + (q.gap ? strip(q.ans) : ''), q.post].filter(Boolean).join(' ');
+const full = q => q.say ? q.say : q.words ? q.words.join(' ') : q.w ? q.w.ru : [q.pre, q.stem + (q.gap ? strip(q.ans) : ''), q.post].filter(Boolean).join(' ');
 function win() { const clean = !S.wrong.length; S.solved = true; S.done++; grade(S.q.id, clean); if (!clean) S.retry.push({ id: S.q.id, at: S.n + 3 }); tick(); save(); }
 function miss(o) { S.wrong.push(o); const f = full(S.q); if (!S.missed.includes(f)) S.missed.push(f); }
 function pick(o) { const q = S.q; if (S.solved) return;
@@ -164,6 +176,7 @@ try { speechSynthesis.getVoices(); } catch (e) {}
 const esOn = () => P.set.es !== false;
 function esOf(q) {
   if (q.w) return ES[q.w.en] || '';
+  if (q.es) return q.es;
   const [kind, from, noun] = q.id.split('|');
   if (kind === 'a') return esPair(q.stem, noun);
   if (kind === 'g') { const own = q.pre.startsWith('У'), p = esPair(q.stem, noun);
@@ -177,12 +190,17 @@ const tip = t => esOn() ? `<p class="es">Como en español: ${t}</p>` : '';
 const cards = (list, g) => list.map(([k, ex, how]) => `<div class="ex ${k} ${k === g ? 'on' : ''}"><span class="big" lang="ru">${ex}</span>${how}</div>`).join('');
 const ADJ_EX = [['m', 'дом → нов<u>ый</u>', 'consonant, й'], ['f', 'книга → нов<u>ая</u>', 'а, я'], ['n', 'окно → нов<u>ое</u>', 'о, е'], ['p', 'дома → нов<u>ые</u>', 'more than one']];
 const GEN_EX = [['m', 'нет нов<u>ого</u> дома', 'masculine'], ['f', 'нет нов<u>ой</u> книги', 'feminine'], ['n', 'нет нов<u>ого</u> окна', 'neuter'], ['p', 'нет нов<u>ых</u> домов', 'plural']];
+const NOUN_EX = [['m', 'стол → стол<u>а</u>', 'masculine: -а, -я (музей → музе<u>я</u>)'], ['f', 'мама → мам<u>ы</u>', 'feminine: -ы, -и (книга → книг<u>и</u>)'], ['n', 'окно → окн<u>а</u>', 'neuter: -а, -я (море → мор<u>я</u>)'], ['p', 'столы → стол<u>ов</u>', 'plural: -ов, -ев, -ей or nothing']];
+const PREPS = [['нет', 'no, don’t have', 'нет времени'], ['без', 'without', 'без сахара'], ['для', 'for', 'для мамы'], ['из', 'from, out of', 'из России'], ['у', 'at someone’s, have', 'у друга'], ['около', 'near', 'около дома'], ['после', 'after', 'после работы']];
+const prepTable = () => table(PREPS.map(([w, en, ex]) => [false, w, `${en}<br><span lang="ru">${ex}</span>`]));
+const genHelp = g => '<p>Ask <b lang="ru">кого? чего?</b> (of whom? of what?). Like <span lang="es">de</span> in Spanish, but it is a tag on the end of the word.</p>' + cards(NOUN_EX, g) + '<p>After г к х ж ч ш щ: -и, never -ы (книги).</p><h3>Words that need it</h3>' + prepTable();
 const PEOPLE = [['я', 'говорю', 'hablo'], ['ты', 'говоришь', 'hablas'], ['он', 'говорит', 'habla'], ['мы', 'говорим', 'hablamos'], ['вы', 'говорите', 'hablan'], ['они', 'говорят', 'hablan']];
 const verbs = who => table(PEOPLE.map(([p, ru, es]) => [p === who, p + ' ' + ru, esOn() ? es : '']));
 function explain(q) {
   const why = `<p><b>${esc(q.why)}</b></p>`;
   if (q.t === 'adj') return why + cards(ADJ_EX, q.g) + '<p>After г к х ж ч ш щ: и, never ы.</p>' + tip('<span lang="es">libro nuevo, casa nueva</span>');
   if (q.t === 'gen') return why + '<p lang="ru">нет · у · без · для · из · от · до</p>' + cards(GEN_EX, q.g) + tip('<span lang="es">el libro de mamá</span> → книга мамы');
+  if (q.t === 'noungen') return why + genHelp(q.g);
   if (q.t === 'gender') return why + cards([['m', 'дом, музей', 'masculine: consonant, й'], ['f', 'книга, неделя', 'feminine: а, я'], ['n', 'окно, море', 'neuter: о, е']], q.g) + tip('here <b>-о</b> is neuter, not masculine');
   if (q.t === 'verb') return why + verbs(q.pre.toLowerCase()) + tip('the ending says who');
   if (q.t === 'build') return why + tip('<span lang="es">me encanta viajar</span> → я люблю путешествовать');
@@ -202,7 +220,7 @@ const PICS = [
   ['M12 7a5 5 0 100 10 5 5 0 000-10zM12 1v3M12 20v3M1 12h3M20 12h3M4 4l2 2M18 18l2 2M4 20l2-2M18 6l2-2', 'солнце'],
   ['M4 8h13v7a5 5 0 01-5 5H9a5 5 0 01-5-5zM17 10h2a3 3 0 010 6h-2M8 2v3M12 2v3', 'кофе'],
   ['M2 21l7-15 4 8 3-5 6 12z', 'горы']];
-function pic(q) { if (q.t === 'vocab' && q.dir !== 'e') return ''; if (q.words || q.t === 'verb' && !q.post) return '';
+function pic(q) { if (q.t === 'noungen') q = { t: 'gender', stem: q.from }; if (q.t === 'vocab' && q.dir !== 'e') return ''; if (q.words || q.t === 'verb' && !q.post) return '';
   const key = bare(q.t === 'gender' ? q.stem : q.dir === 'e' ? q.w.ru : q.post).replace(/[.?]/g, '').split(' ').pop(), p = PICS.find(p => p[1].split(' ').includes(key));
   return p ? `<svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="${p[0]}"/></svg>` : ''; }
 
@@ -212,10 +230,10 @@ const ic = d => `<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d=
 const seg = (act, now, list) => `<div class="seg">${list.map(([v, n]) => btn(act, v, n, '', `aria-pressed="${String(v) === String(now)}"`)).join('')}</div>`;
 const filters = () => seg('filter', S.filter, [['all', 'All'], ['adj', 'Adjectives'], ['verb', 'Verbs'], ['noun', 'Nouns'], ...(words().some(w => w.mine) ? [['mine', 'Mine']] : [])]);
 const WORDS_T = [['vocab:verb', 'Verbs', 'идти', '#2348E0'], ['vocab:adj', 'Adjectives', 'ый', '#C2185B'], ['vocab:noun', 'Nouns', 'дом', '#0F7A37'], ['vocab:phrase', 'My phrases', '…', '#1B1740']];
-const GRAMMAR_T = [['adj', 'Endings', 'ая', '#7A3FD1'], ['gen', 'Genitive', 'нет', '#B4500A'], ['gender', 'Gender', 'он', '#0B6B7A'], ['verb', 'I, you, he', 'я', '#2348E0'], ['build', 'Sentences', '?!', '#1B1740']];
+const GRAMMAR_T = [['adj', 'Endings', 'ая', '#7A3FD1'], ['gen', 'Genitive', 'нет', '#B4500A'], ['noungen', 'Noun forms', 'дома', '#9C2F2F'], ['gender', 'Gender', 'он', '#0B6B7A'], ['verb', 'I, you, he', 'я', '#2348E0'], ['build', 'Sentences', '?!', '#1B1740']];
 const path = list => `<div class="path">${list.filter(([t]) => poolOf(t).length).map(([t, n, g, c]) => btn('begin', t, `<i lang="ru" style="--c:${c}">${g}</i>${n}`, 'node')).join('')}</div>`;
 const listen = t => btn('say', t, ic(SOUND), 'say', 'aria-label="Listen"');
-const TASK = q => q.words ? 'Build it' : q.t === 'vocab' ? (q.dir === 'r' ? 'Meaning?' : 'In Russian?') : q.t === 'gender' ? 'Gender?' : q.t === 'verb' ? 'Which form?' : 'Ending?';
+const TASK = q => q.words ? 'Build it' : q.t === 'noungen' ? 'Genitive?' : q.t === 'vocab' ? (q.dir === 'r' ? 'Meaning?' : 'In Russian?') : q.t === 'gender' ? 'Gender?' : q.t === 'verb' ? 'Which form?' : 'Ending?';
 const VIEW = {
   today() { const now = P.days[day()] || 0; let run = now ? 1 : 0; for (let i = 1; P.days[day(-i)]; i++) run++;
     return `<div class="page" data-k="today"><div class="col"><div class="head"><h1>Listai</h1><span class="flame" role="img" aria-label="${run} days in a row"><svg width="24" height="24" viewBox="0 0 24 24" fill="#FFB000" aria-hidden="true"><path d="M13 2c1 5 7 6 7 12a8 8 0 01-16 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4 1-6 4-9z"/></svg>${run}</span>${btn('go', 'settings', ic('M4 7h16M4 17h16M9 4v6M15 14v6'), 'round', 'aria-label="Settings"')}</div>
@@ -253,7 +271,7 @@ const VIEW = {
   rules() { const fold = (t, body) => `<details><summary>${t}</summary><div style="display:grid;gap:10px">${body}</div></details>`;
     return `<div class="page" data-k="rules"><div class="col"><h1>Help</h1>
     ${fold('Adjective endings', cards(ADJ_EX) + '<p>After г к х ж ч ш щ: и, never ы.</p>' + tip('<span lang="es">libro nuevo, casa nueva</span>. But <span lang="es">la casa</span> is feminine and дом is masculine.'))}
-    ${fold('Genitive', '<p lang="ru">нет · у · без · для · из · от · до · whose?</p>' + cards(GEN_EX) + tip('<span lang="es">el libro de mamá</span> → книга мамы'))}
+    ${fold('Genitive (of, no, without)', genHelp() + '<h3>Plurals</h3>' + table([['столы → столов'], ['музеи → музеев'], ['моря → морей'], ['книги → книг'], ['окна → окон']].map(x => [false, x[0], ''])) + '<p>Plurals have exceptions, so learn each new noun with its genitive.</p><h3>With adjectives</h3>' + cards(GEN_EX) + tip('<span lang="es">el libro de mamá</span> → книга мамы'))}
     ${fold('Verbs', verbs() + tip('<span lang="es">hablo, hablas, habla</span>'))}
     ${fold('Exceptions', '<p>Masculine: папа, мужчина, дядя, кофе, день</p><p>Feminine: дверь</p>')}
     ${fold('The six cases', table([['Кто? Что?', 'Nominative'], ['Кого? Чего?', 'Genitive'], ['Кому? Чему?', 'Dative'], ['Кого? Что?', 'Accusative'], ['Кем? Чем?', 'Instrumental'], ['О ком? О чём?', 'Prepositional']].map(x => [false, ...x])))}</div></div>`; }
