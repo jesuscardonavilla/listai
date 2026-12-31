@@ -12,6 +12,7 @@ struct WebView: UIViewRepresentable {
         let content = config.userContentController
         content.add(context.coordinator, name: "save")
         content.add(context.coordinator, name: "say")
+        content.add(context.coordinator, name: "ready")
 
         // Hand the saved progress to the page before it starts.
         let saved = UserDefaults.standard.string(forKey: Bridge.key) ?? "{}"
@@ -28,7 +29,7 @@ struct WebView: UIViewRepresentable {
         view.isOpaque = false
         view.backgroundColor = UIColor(red: 0.914, green: 0.906, blue: 0.965, alpha: 1)
 
-        if let page = Bundle.main.url(forResource: "index", withExtension: "html") {
+        if let page = Updater.shared.page() {
             view.loadFileURL(page, allowingReadAccessTo: page.deletingLastPathComponent())
         }
         return view
@@ -42,6 +43,7 @@ struct WebView: UIViewRepresentable {
 
         func userContentController(_ controller: WKUserContentController,
                                    didReceive message: WKScriptMessage) {
+            if message.name == "ready" { Updater.shared.started(); return }
             guard let text = message.body as? String else { return }
             if message.name == "save" {
                 UserDefaults.standard.set(text, forKey: Self.key)

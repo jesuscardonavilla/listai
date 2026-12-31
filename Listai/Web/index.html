@@ -313,6 +313,7 @@ const start = d => { if (d?.screen && VIEW[d.screen] && d.screen !== 'swipe') S.
 const hot = window.claude?.hot; hot?.snapshot?.(() => { const f = document.getElementById('add'); return { screen: S.screen, topic: S.screen === 'swipe' ? S.topic : '', draft: f && (f.ru.value || f.en.value) ? { ru: f.ru.value, en: f.en.value, kind: f.kind.value } : null }; });
 if (hot?.ready) hot.ready(start); else start(hot?.data ?? {});
 sync();
+window.webkit?.messageHandlers?.ready?.postMessage("ok");
 }
 </script>
 </body>
