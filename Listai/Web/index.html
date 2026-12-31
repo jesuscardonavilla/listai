@@ -244,7 +244,7 @@ const VIEW = {
     <h2>Endings</h2>${seg('spell', P.set.spell ? 1 : 0, [[0, 'Choose'], [1, 'Spell']])}
     <h2>Spanish</h2>${seg('es', esOn() ? 1 : 0, [[1, 'On'], [0, 'Off']])}
     <details><summary>Open instead of social apps</summary><ol><li>Open the Shortcuts app, then Automation, and add a new one.</li><li>Choose App, pick the app you scroll, and keep “Is Opened”.</li><li>Choose Run Immediately, then add the action Open App and pick Listai.</li></ol></details>
-    <p class="note">${where}</p>${btn('go', 'today', 'DONE', 'solid')}</div></div>`; },
+    <p class="note">${where}. Updated Dec 31, 5:06 PM</p>${btn('go', 'today', 'DONE', 'solid')}</div></div>`; },
   swipe() { const q = S.q, goal = P.set.goal;
     if (S.stop) return `<div class="col fill" data-k="stop"><div class="q"><svg width="150" height="150" viewBox="0 0 24 24" fill="#FFC61A" aria-hidden="true"><path d="M12 2l3 6.500 7 .8-5.200 4.800 1.400 7L12 17.600 5.800 21l1.400-7L2 9.300l7-.8z"/></svg><p class="big" lang="ru" style="--s:56px">Готово!</p></div>${btn('go', 'today', 'DONE', 'solid')}${btn('more', '', 'Keep going', 'quiet')}</div>`;
     const spell = P.set.spell && q.gap && q.ans[0] === '-';
